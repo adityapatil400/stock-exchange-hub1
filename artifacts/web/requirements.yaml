@@ -1,0 +1,19 @@
+packages:
+  "recharts": "Data visualization for stock charts and portfolio performance"
+  "framer-motion": "Smooth entry animations and page transitions"
+  "date-fns": "Formatting dates for transaction history and charts"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+  "lucide-react": "Beautiful, consistent icons"
+
+images:
+  - path: "artifacts/web/public/images/hero-bg.png"
+    description: "Abstract 3D digital visualization of a stock market grid with glowing neon blue and green lines against a deep dark background, shallow depth of field, premium tech aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/web/public/images/auth-bg.png"
+    description: "Subtle dark gradient mesh with dark blue and purple hues, perfect for a login screen background"
+    aspect_ratio: "16:9"
+
+notes:
+  - Frontend assumes the backend `customFetch` or server requires the JWT token in the `Authorization: Bearer <token>` header. The frontend will manually pass this header using the Orval `request` options.
+  - The application is designed primarily as a dark-mode professional dashboard.
