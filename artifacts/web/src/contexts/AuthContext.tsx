@@ -21,7 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const { data: user, isLoading, refetch, error } = useGetMe({
+  const { data: user, isLoading, error } = useGetMe({
     ...getAuthOptions(),
     query: {
       enabled: !!token,
@@ -41,7 +41,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const response = await apiLogin(data);
       localStorage.setItem("stockez_token", response.token);
       setToken(response.token);
-      await refetch();
       setLocation("/dashboard");
       toast({ title: "Welcome back!", description: "Successfully logged in." });
     } catch (err: any) {
@@ -59,7 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const response = await apiRegister(data);
       localStorage.setItem("stockez_token", response.token);
       setToken(response.token);
-      await refetch();
       setLocation("/dashboard");
       toast({ title: "Account created!", description: "Welcome to StockEZ." });
     } catch (err: any) {
